@@ -21,13 +21,15 @@ az storage container create \
     --name <nombre-container> \
     --account-name <nombre-storage-account>
 ```
-* * Asignar rol "Storage Blob Data Contributor" a nuestra instancia de cómputo de AZML
-<img width="1920" height="912" alt="chrome_Dxr3tSLXYD" src="https://github.com/user-attachments/assets/fc6c7d34-9c48-4aef-b70a-0242a018d8b0" />
+* * Mostrar cadena de conexión de storage account: 
+```
+az storage account show-connection-string \
+    --name staccuteccud01 \
+    --resource-group rguteccud01
+```
 
 
 # Step 3: Identificar e iniciar nuestro Workspace de Azure ML
-
-<img width="1920" height="912" alt="chrome_dchTpkMNXP" src="https://github.com/user-attachments/assets/014e6d47-190a-490a-8238-265b50dc011a"/>
 
 Importante: Para crear un workspace de azure ML, puedes ejecutar el siguiente comando desde Azure CLI `az ....`
 
@@ -58,5 +60,12 @@ Para superarlo, ejecutar lo siguiente:
 `git add data/in/application_data.csv.dvc .gitignore`
 
 `git commit -m "Add raw data tracked by DVC"`
+
+De ser necesario ejecutar `git config --global user.email "jacobirios@outlook.com"` cambiar la cuenta de usuario
+
+* Crear variable de entorno `export AZURE_STORAGE_CONNECTION_STRING="<pega-aquí-la-connection-string-completa>"`
 * Subir datos al remote: `dvc push`
 
+Ahora, los datos están seguros en Azure Blob Storage (revisemos por el portal)
+
+# Step 7: Simulemos un escenario de recuperación de datos
